@@ -43,6 +43,7 @@ enum
     MI_GEN,
     MI_ENGINE,
     MI_HUDBOX,
+    MI_UIMASK, /* the exact UI masks (mvfg.inc phase 2): /data/ps5-fg-nouimask, /data/ps5-fg-uimaskdebug */
     MI_STALE,
     MI_CUT,
     MI_HUDRECT,
@@ -68,7 +69,7 @@ enum
     PI_BACK,
     PI_COUNT
 };
-#define MD_MAX_ITEMS 11
+#define MD_MAX_ITEMS 12
 struct md_item
 {
     const char *icon, *label;
@@ -103,6 +104,8 @@ static const md_item MD_ITEMS[MI_COUNT] = {
      "MOTION uses the game’s own motion vectors: sharper.\nLSFG: Lossless Scaling’s frame generation."},
     {"▣", "HUD boxes", 2, {"ALWAYS", "DETECT"},
      "ALWAYS keeps the minimap and HUD boxes from the real\nframe. DETECT does it only while they are seen."},
+    {"▦", "UI masks", 3, {"ON", "OFF", "SHOW"},
+     "ON: the game’s own UI layer keeps all HUD and subtitles\nsharp (SDR). OFF: HUD boxes. SHOW tints it. At once."},
     {"☰", "Menus & pauses", 2, {"REAL", "BLEND"},
      "Menus and pauses have no new motion: REAL repeats the\nreal frame, BLEND generates frames anyway."},
     {"✂", "Camera cuts", 2, {"REAL", "BLEND"},
@@ -481,7 +484,7 @@ static void md_render(uint16_t *cv, const md_view &v)
     const md_item *items = md_page_items(v.page, &count);
     if (count > MD_MAX_ITEMS)
         count = MD_MAX_ITEMS;
-    const float row_h = count > 10 ? 82.f : count > 9 ? 90.f : (float)MD_ROW_H;
+    const float row_h = count > 11 ? 75.f : count > 10 ? 82.f : count > 9 ? 90.f : (float)MD_ROW_H;
     for (int i = 0; i < count; i++)
     {
         const md_item &it = items[i];
